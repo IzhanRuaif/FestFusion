@@ -22,7 +22,11 @@ FestFusion helps college organizers publish events and students manage registrat
 
 ## Run locally
 
-Install Node.js and npm and start a development MongoDB instance. Set `MONGODB_URI` and `JWT_SECRET` in the server environment. Use a fresh local database and a private signing secret.
+Install Node.js and npm and start MongoDB. Copy [`server/.env.example`](server/.env.example) to `server/.env`. Check `MONGODB_URI` and set `JWT_SECRET` to the output of this command. Generate a different value for each project.
+
+~~~bash
+node -e "console.log(require('node:crypto').randomBytes(32).toString('hex'))"
+~~~
 
 **Terminal 1 · API**
 
@@ -46,4 +50,4 @@ Open [localhost:5173](http://localhost:5173/). The browser requests events from 
 
 Create a sample workshop with one seat. Register a fictional student, then try a second registration. The route checks capacity before accepting another participant. Check the [My Events view](client/src/pages/MyEvents.jsx) and submit a sample comment through the [feedback form](client/src/components/FeedbackForm.jsx).
 
-Use mock college IDs for testing. The server tracks an environment file. Rotate any exposed credentials and keep replacement values outside Git before using real student information.
+Use mock college IDs for testing. Keep credentials in the ignored `server/.env` and restart the server after editing it.
